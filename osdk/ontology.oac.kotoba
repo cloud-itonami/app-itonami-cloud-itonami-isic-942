@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-942
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tradeunionadmincoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-942")
+  (:iri-base "https://itonami.cloud/ns/trade-union-admin-coordination#")
+
+  (class :trade-union-admin-coordination/UnionMember
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-admin-coordination/DomainGovernedArtifact])
+    (:primary-key :trade-union-admin-coordination/entityId)
+    (:required [:trade-union-admin-coordination/entityId :trade-union-admin-coordination/memberName :trade-union-admin-coordination/membershipTier :trade-union-admin-coordination/enrollmentDate :trade-union-admin-coordination/duesStatus :trade-union-admin-coordination/duesAmount])
+    (:invariant "A member cannot be enrolled without verified identity and active dues account.")
+    (:meaning "governor"))
+
+  (class :trade-union-admin-coordination/UnionEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-admin-coordination/DomainGovernedArtifact])
+    (:primary-key :trade-union-admin-coordination/entityId)
+    (:required [:trade-union-admin-coordination/entityId :trade-union-admin-coordination/eventName :trade-union-admin-coordination/scheduledDate :trade-union-admin-coordination/expectedAttendance :trade-union-admin-coordination/isRecurring])
+    (:invariant "The append-only ledger must be monotonically increasing; no entry may be deleted or modified.")
+    (:meaning "invariant"))
+
+  (class :trade-union-admin-coordination/DuesAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-admin-coordination/DomainGovernedArtifact])
+    (:primary-key :trade-union-admin-coordination/entityId)
+    (:required [:trade-union-admin-coordination/entityId :trade-union-admin-coordination/accountBalance :trade-union-admin-coordination/lastPaymentDate :trade-union-admin-coordination/paymentMethod :trade-union-admin-coordination/ledgerEntryCount])
+    (:invariant "Event attendance cannot exceed the venue's maximum capacity as recorded in the event record.")
+    (:meaning "governor"))
+
+  (class :trade-union-admin-coordination/SupplyRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-admin-coordination/DomainGovernedArtifact])
+    (:primary-key :trade-union-admin-coordination/entityId)
+    (:required [:trade-union-admin-coordination/entityId :trade-union-admin-coordination/requestDescription :trade-union-admin-coordination/requestedDate :trade-union-admin-coordination/isFulfilled :trade-union-admin-coordination/estimatedCost])
+    (:invariant "No two staff shifts for the same assignedStaffId may overlap in time on the same shiftDate.")
+    (:meaning "invariant"))
+
+  (class :trade-union-admin-coordination/StaffShift
+    (:extends [:kotoba/Resource])
+    (:implements [:trade-union-admin-coordination/DomainGovernedArtifact])
+    (:primary-key :trade-union-admin-coordination/entityId)
+    (:required [:trade-union-admin-coordination/entityId :trade-union-admin-coordination/shiftDate :trade-union-admin-coordination/startTime :trade-union-admin-coordination/endTime :trade-union-admin-coordination/assignedStaffId])
+    (:invariant "A supply request cannot be marked fulfilled unless it has passed governor approval checks.")
+    (:meaning "governor"))
+
+  (relation :trade-union-admin-coordination/memberDuesAccount
+    (:from :trade-union-admin-coordination/UnionMember)
+    (:to :trade-union-admin-coordination/DuesAccount)
+    (:foreign-key :trade-union-admin-coordination/entityId))
+
+  (relation :trade-union-admin-coordination/eventSupplyRequest
+    (:from :trade-union-admin-coordination/UnionEvent)
+    (:to :trade-union-admin-coordination/SupplyRequest)
+    (:foreign-key :trade-union-admin-coordination/entityId))
+
+  (relation :trade-union-admin-coordination/shiftAssignedMember
+    (:from :trade-union-admin-coordination/StaffShift)
+    (:to :trade-union-admin-coordination/UnionMember)
+    (:foreign-key :trade-union-admin-coordination/entityId))
+
+  (relation :trade-union-admin-coordination/eventAttendanceMember
+    (:from :trade-union-admin-coordination/UnionEvent)
+    (:to :trade-union-admin-coordination/UnionMember)
+    (:foreign-key :trade-union-admin-coordination/entityId))
+
+  (action :trade-union-admin-coordination/enroll-new-member
+    (:target :trade-union-admin-coordination/UnionMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new individual as a union member with verified identity and initial dues setup."))
+
+  (action :trade-union-admin-coordination/schedule-union-event
+    (:target :trade-union-admin-coordination/UnionEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new scheduled event with attendance tracking and optional recurrence."))
+
+  (action :trade-union-admin-coordination/record-dues-payment
+    (:target :trade-union-admin-coordination/DuesAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a payment entry to the member's dues account ledger and updates balance."))
+
+  (action :trade-union-admin-coordination/submit-supply-request
+    (:target :trade-union-admin-coordination/SupplyRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a new administrative supply request linked to an event or general operations."))
+
+  (action :trade-union-admin-coordination/assign-staff-shift
+    (:target :trade-union-admin-coordination/StaffShift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a staff shift assignment for a given date and time slot."))
+
+)
