@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { UnionMember } from './UnionMember.js';
+import type { Isic942SchemeEntry } from './Isic942SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DuesAccount {
+export namespace Isic942Receipt {
   export type PropertyKeys =
-    | 'accountBalance'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastPaymentDate'
-    | 'ledgerEntryCount'
-    | 'paymentMethod'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly member: $SingleLinkAccessor<UnionMember>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic942SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountBalance'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountBalance: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace DuesAccount {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace DuesAccount {
     /**
      *   property status: active
      *
-     *   display name: 'LastPaymentDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastPaymentDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryCount'
+     *   display name: 'ReceiptId'
      */
-    readonly ledgerEntryCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PaymentMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly paymentMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace DuesAccount {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DuesAccount, DuesAccount.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic942Receipt, Isic942Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DuesAccount.Props = keyof DuesAccount.Props,
-  > = $Osdk.Instance<DuesAccount, OPTIONS, K>;
+    K extends keyof Isic942Receipt.Props = keyof Isic942Receipt.Props,
+  > = $Osdk.Instance<Isic942Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DuesAccount.Props = keyof DuesAccount.Props,
+    K extends keyof Isic942Receipt.Props = keyof Isic942Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DuesAccount extends $ObjectTypeDefinition {
+export interface Isic942Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DuesAccount';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic942Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DuesAccount.ObjectSet;
-    props: DuesAccount.Props;
-    linksType: DuesAccount.Links;
-    strictProps: DuesAccount.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DuesAccount';
-    description: 'Financial account tracking member dues contributions and ledger entries.';
-    displayName: 'Dues Account';
+    objectSet: Isic942Receipt.ObjectSet;
+    props: Isic942Receipt.Props;
+    linksType: Isic942Receipt.Links;
+    strictProps: Isic942Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic942Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-942.';
+    displayName: 'ISIC-942 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface DuesAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      member: $ObjectMetadata.Link<UnionMember, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic942SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountBalance'
+       *   display name: 'CanonicalTargetId'
        */
-      accountBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface DuesAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface DuesAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastPaymentDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastPaymentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryCount'
+       *   display name: 'ReceiptId'
        */
-      ledgerEntryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface DuesAccount extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DuesAccount';
+    rid: 'ri.Isic942Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DuesAccount = {
+export const Isic942Receipt = {
   type: 'object',
-  apiName: 'DuesAccount',
+  apiName: 'Isic942Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DuesAccount',
+    rid: 'ri.Isic942Receipt',
   },
-} satisfies DuesAccount & { internalDoNotUseMetadata: { rid: string } } as DuesAccount;
+} satisfies Isic942Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic942Receipt;
