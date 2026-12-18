@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-942" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-942-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.tradeunionadmincoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic942" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic942" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Trade Union Administrative Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 942 trade union administrative coordination covering member enrollment, event scheduling, dues processing, supply requests, and staff shift coordination." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/trade-union-admin-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-942 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-942: cloud-itonami-isic-942: Trade Union Administrative Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic942ToRepositoryAnchor",
+    "fromObject": "Isic942SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic942ToCanonicalParent",
+    "fromObject": "Isic942SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-942-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "UnionMember": "entityId",
-  "UnionEvent": "entityId",
-  "DuesAccount": "entityId",
-  "SupplyRequest": "entityId",
-  "StaffShift": "entityId"
+  "Isic942SchemeEntry": "schemeEntryId",
+  "Isic942ConceptNode": "conceptNodeId",
+  "Isic942CrosswalkEdge": "crosswalkEdgeId",
+  "Isic942Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "enroll-new-member": {
-    "objectType": "UnionMember",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic942SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-union-event": {
-    "objectType": "UnionEvent",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic942ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-dues-payment": {
-    "objectType": "DuesAccount",
-    "primaryKey": "entityId"
-  },
-  "submit-supply-request": {
-    "objectType": "SupplyRequest",
-    "primaryKey": "entityId"
-  },
-  "assign-staff-shift": {
-    "objectType": "StaffShift",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic942CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
